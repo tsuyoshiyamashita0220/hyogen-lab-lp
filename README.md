@@ -39,7 +39,7 @@ python3 -m http.server 8000
 
 あわせて、次のことも行ってください。
 
-- `index.html` 冒頭のコメントにある canonical / og:url / og:image を、公開URL（絶対URL）にして有効にする
+- 独自ドメインに移す場合は、`index.html` の canonical / og:url / og:image を新しいURLに書き換える（現在は GitHub Pages のURL）
 - 映像に映っている方の肖像の許諾を確認する
 - 医療・健康関連の広告表現について、最終確認を専門家に依頼する
 
