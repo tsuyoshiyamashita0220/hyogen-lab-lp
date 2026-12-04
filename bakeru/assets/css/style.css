@@ -503,7 +503,7 @@ ol,ul{padding:0;list-style:none}
 .ft-svc small{display:block;font:800 12px/1.6 var(--f-en);letter-spacing:.16em;color:var(--sub);margin-top:4px}
 .ft-lab{margin-top:10px;font-weight:700}
 .ft-info{display:grid;gap:0;margin-top:48px;border-top:1px solid var(--ink)}
-@media(min-width:900px){.ft-info{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:900px){.ft-info{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
 .ft-info div{padding:14px 0;border-bottom:1px solid var(--line)}
 @media(min-width:900px){.ft-info div{padding:16px 16px 16px 0}}
 .ft-info dt{font-size:12px;font-weight:900;color:var(--sub);letter-spacing:.08em}
