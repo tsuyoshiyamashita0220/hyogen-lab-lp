@@ -604,3 +604,6 @@ h3,.fv-lead,.contact-sub,.ft-concept,.diag-text,.diag-type{word-break:auto-phras
 .fv-ill .spk.k2{right:20%;top:20%}
 .fv-ill .spk.k3{right:auto;left:8%;bottom:auto;top:12%}
 @media (prefers-reduced-motion:reduce){.illust img{transform:none;clip-path:none}.illust.rv img{clip-path:none}}
+.brand-txt em{font-style:normal;font-weight:700;font-size:.78em;color:var(--red-t);white-space:nowrap}
+.brand-txt small{margin-bottom:2px}
+@media(max-width:380px){.brand-txt b{font-size:14px}}

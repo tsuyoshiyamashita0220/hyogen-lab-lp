@@ -16,7 +16,7 @@ window.SITE_CONFIG = {
 
   /* ---- 運営情報（フッター） ---- */
   company: {
-    lab: '表現科学研究所 HYOGEN LAB 408',
+    lab: '表現科学研究所 HYOGEN LAB 408 for Business',
     operator: 'ジーアイエヌエンタテイメント合同会社',
     // 正式な所在地が確定したら書き換えてください（空にすると非表示）
     address: '福岡県北九州市',
