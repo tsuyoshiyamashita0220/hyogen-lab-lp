@@ -45,7 +45,8 @@
     var ctx = cv.getContext('2d');
     var N = window.innerWidth < 700 ? 520 : 900;
     var pts = [], W = 0, H = 0, dpr = 1, t0 = performance.now(), running = false, visible = true, raf = 0;
-    for (var i = 0; i < N; i++) pts.push({ u: i / (N - 1), r: Math.random(), red: Math.random() < 0.14 });
+    var PAL = ['#111827', '#111827', '#111827', '#FF3B3B', '#2F6BFF', '#FFC531', '#18B37E'];
+    for (var i = 0; i < N; i++) { var q = Math.random(); pts.push({ u: i / (N - 1), r: Math.random(), col: q < 0.5 ? PAL[0] : q < 0.72 ? PAL[3] : q < 0.86 ? PAL[4] : q < 0.94 ? PAL[5] : PAL[6] }); }
     function size() {
       var r = cv.getBoundingClientRect();
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -78,22 +79,22 @@
       else if (c < 3.2) m = 0; else if (c < 4.5) m = ease((c - 3.2) / 1.3); else if (c < 7.7) m = 1; else m = 1 - ease((c - 7.7) / 1.3);
       ctx.clearRect(0, 0, W, H);
       // 計測線
-      ctx.strokeStyle = 'rgba(8,8,8,.18)'; ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(17,24,39,.07)'; ctx.lineWidth = 1;
       ctx.beginPath();
       for (var g = 1; g < 10; g++) { var gy = Math.round(H * g / 10) + 0.5; ctx.moveTo(0, gy); ctx.lineTo(W, gy); }
       ctx.stroke();
-      ctx.strokeStyle = '#080808'; ctx.beginPath(); ctx.moveTo(W * 0.06, H * 0.88 + 0.5); ctx.lineTo(W * 0.94, H * 0.88 + 0.5); ctx.stroke();
-      var s = Math.max(2, Math.round(W / 260));
+      ctx.strokeStyle = 'rgba(17,24,39,.35)'; ctx.beginPath(); ctx.moveTo(W * 0.06, H * 0.88 + 0.5); ctx.lineTo(W * 0.94, H * 0.88 + 0.5); ctx.stroke();
+      var s = Math.max(3, Math.round(W / 200));
       for (var i = 0; i < pts.length; i++) {
         var p = pts[i];
         var lag = Math.max(0, Math.min(1, m * 1.35 - p.u * 0.35));
         var a = wave(p, t), b = bars(p, t);
         var x = (a[0] + (b[0] - a[0]) * lag) * W, y = (a[1] + (b[1] - a[1]) * lag) * H;
-        ctx.fillStyle = p.red ? '#FF493D' : '#080808';
-        ctx.fillRect(x, y, p.red ? s + 1 : s, p.red ? s + 1 : s);
+        ctx.fillStyle = p.col;
+        ctx.beginPath(); ctx.arc(x, y, p.col === '#111827' ? s * 0.5 : s * 0.75, 0, 6.2832); ctx.fill();
       }
       // 注記
-      ctx.fillStyle = '#080808'; ctx.font = '700 ' + Math.max(10, Math.round(W / 52)) + 'px Archivo, Arial, sans-serif';
+      ctx.fillStyle = '#6B7280'; ctx.font = '700 ' + Math.max(10, Math.round(W / 52)) + 'px Archivo, Arial, sans-serif';
       ctx.fillText(m < 0.5 ? 'SIGNAL / 表現' : 'RESPONSE / 行動', W * 0.06, H * 0.08);
       ctx.fillText('t = ' + (c).toFixed(1) + 's', W * 0.8, H * 0.08);
     }
