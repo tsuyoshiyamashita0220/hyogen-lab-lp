@@ -46,5 +46,6 @@ python3 -m http.server 8000
 ## 権利
 
 - フォント：SIL Open Font License 1.1（`assets/fonts/OFL-*.txt`）
+- ピクトグラム：Lucide Icons（ISC License、`assets/LICENSE-lucide.txt`）
 - 映像・画像：ひびきのカイロプラクティック フォレオ店様の制作事例（掲載了承済み）と自社制作物。無断での転載・二次利用はできません。
 - 参照サイト（x-buzz.co.jp/lp/）からは構成と役割だけを参考にしました。文章・画像・ロゴ・コードは使っていません。
