@@ -11,11 +11,11 @@
      showSetupNotes : 公開前チェック用の黄色い注意書きを表示するか。公開時は false。 */
   var CONFIG = {
     formEndpoint: '',
-    tel: '',
-    mail: '',
+    tel: '093-287-4979',
+    mail: 'atoriegin@gmail.com',
     privacyUrl: '',
     acceptFiles: false,
-    showSetupNotes: true
+    showSetupNotes: false
   };
 
   var doc = document;
@@ -53,7 +53,7 @@
     if (fileField && !CONFIG.acceptFiles) {
       fileField.disabled = true;
       var hint = fileField.parentNode.querySelector('.hint');
-      if (hint) hint.textContent = '添付ファイルの受け付けは準備中です。お問い合わせ後、メールなどでお送りいただく方法をご案内します。';
+      if (hint) hint.textContent = CONFIG.mail && !CONFIG.formEndpoint ? 'メモや写真は、送信ボタンを押したあとに開くメールに添付してお送りください。' : '添付ファイルの受け付けは準備中です。お問い合わせ後、メールなどでお送りいただく方法をご案内します。';
     }
   });
 
@@ -433,6 +433,17 @@
       if (firstBad) { status('err', '入力内容に確認が必要な項目があります。'); firstBad.focus(); return; }
 
       if (!CONFIG.formEndpoint) {
+        if (CONFIG.mail) {
+          // 送信先サーバーがない間は、入力内容を入れたメール作成画面を開く（送信はご本人のメールアプリで行う）
+          var body = 'お名前・店名：' + fields.name.el.value.trim() + '\n' +
+            'ご連絡先：' + fields.contact.el.value.trim() + '\n\n' +
+            '伝えたいこと：\n' + fields.message.el.value.trim().slice(0, 1500) + '\n\n' +
+            '（メモや写真があれば、このメールに添付してお送りください）';
+          var href = 'mailto:' + CONFIG.mail + '?subject=' + encodeURIComponent('【縦型CM制作】ご相談') + '&body=' + encodeURIComponent(body);
+          status('warn', 'メールアプリが開きます。内容を確認して、メールアプリの送信ボタンを押すとご相談が届きます。開かない場合は ' + CONFIG.mail + ' 宛てに直接お送りください。');
+          window.location.href = href;
+          return;
+        }
         // 送信先が未設定。送れたように見せない。
         status('warn', 'このフォームはまだ送信先が設定されていないため、送信されていません。お手数ですが、公開後にあらためてお試しください。');
         return;

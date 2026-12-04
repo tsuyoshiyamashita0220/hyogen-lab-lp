@@ -31,8 +31,8 @@ python3 -m http.server 8000
 
 | 項目 | 内容 |
 |---|---|
-| `formEndpoint` | フォームの送信先URL（例：Formspree）。空のままだと「送信されていません」と表示し、送信しません |
-| `tel` / `mail` | 公開する電話番号・メールアドレス。空のままだと「公開前に掲載します」と表示します |
+| `formEndpoint` | フォームの送信先URL（例：Formspree）。空の間は、入力内容を入れたメール作成画面を開きます（`mail` 宛て） |
+| `tel` / `mail` | 公開する電話番号・メールアドレス（設定済み：093-287-4979 ／ atoriegin@gmail.com） |
 | `privacyUrl` | プライバシーポリシーのURL |
 | `acceptFiles` | 送信先が添付ファイルを受け取れる場合だけ `true` |
 | `showSetupNotes` | 公開時は `false`（黄色い「公開前に設定」の注意書きを消す） |
