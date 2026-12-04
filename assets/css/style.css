@@ -55,7 +55,8 @@ section{padding:72px 0}
 .site-header{padding:16px 0}
 .site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .logo{font-family:var(--f-num);font-weight:900;font-size:18px;letter-spacing:.02em;text-decoration:none;line-height:1.1}
-.logo small{display:block;font-family:var(--f-jp);font-weight:700;font-size:11px;letter-spacing:.08em;color:var(--mute)}
+.logo small{display:block;font-family:var(--f-jp);font-weight:700;font-size:11px;letter-spacing:.08em;color:var(--mute);margin-bottom:2px}
+.logo .biz{font-family:var(--f-num);font-weight:700;font-size:.72em;letter-spacing:.04em;color:var(--orange-t);white-space:nowrap}
 .header-cta{display:none}
 @media (min-width:768px){.header-cta{display:inline-flex;min-height:44px;padding:8px 20px;font-size:15px}}
 
