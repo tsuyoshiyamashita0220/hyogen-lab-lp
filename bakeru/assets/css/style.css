@@ -582,3 +582,25 @@ h3,.fv-lead,.contact-sub,.ft-concept,.diag-text,.diag-type{word-break:auto-phras
   .rv{opacity:1;transform:none}
   .red-u{background-size:100% 8px}
 }
+
+/* ---------- illustrations ---------- */
+.illust{position:relative;margin:clamp(36px,5vw,64px) auto 0;max-width:880px}
+.illust--sm{max-width:620px}
+.illust-in{position:relative;border-radius:28px;overflow:hidden;background:#FBFAF7;box-shadow:var(--sh-lg);border:1px solid var(--line)}
+.illust img{width:100%;height:auto;transform:translateY(var(--py,0px)) scale(1.06);transition:transform .2s linear}
+.illust.rv img{clip-path:inset(0 0 100% 0);transition:clip-path 1.2s var(--ease) .1s,transform .2s linear}
+.illust.rv.in img{clip-path:inset(0 0 0 0)}
+.spk{position:absolute;width:26px;height:26px;background:var(--red);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:twinkle 2.6s ease-in-out infinite;pointer-events:none;z-index:2}
+.spk.k1{left:-10px;top:14%}
+.spk.k2{right:-8px;top:-10px;width:34px;height:34px;animation-delay:-.9s}
+.spk.k3{right:12%;bottom:-12px;width:18px;height:18px;animation-delay:-1.7s;background:var(--yellow)}
+@keyframes twinkle{0%,100%{transform:scale(.6) rotate(0);opacity:.55}50%{transform:scale(1.15) rotate(20deg);opacity:1}}
+.fv-ill{position:relative;border-radius:20px;overflow:hidden;background:#FBFAF7}
+.fv-ill img{width:100%;height:auto;animation:kb 18s ease-in-out infinite alternate;transform-origin:70% 40%}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07) translate(-1%,1%)}}
+.gem-glow{position:absolute;left:73%;top:36%;width:28%;aspect-ratio:1/1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,59,59,.45),rgba(255,59,59,0) 65%);mix-blend-mode:multiply;animation:glow 3.2s ease-in-out infinite;pointer-events:none}
+@keyframes glow{0%,100%{opacity:.25;transform:translate(-50%,-50%) scale(.85)}50%{opacity:.9;transform:translate(-50%,-50%) scale(1.1)}}
+.fv-ill .spk.k1{left:auto;right:9%;top:8%}
+.fv-ill .spk.k2{right:20%;top:20%}
+.fv-ill .spk.k3{right:auto;left:8%;bottom:auto;top:12%}
+@media (prefers-reduced-motion:reduce){.illust img{transform:none;clip-path:none}.illust.rv img{clip-path:none}}

@@ -109,6 +109,22 @@
     if (mq.addEventListener) mq.addEventListener('change', function () { if (reduced()) { stop(); draw(performance.now(), true); } else start(); });
   });
 
+  /* ---------- イラストの視差（スクロールでゆっくり動く） ---------- */
+  safe(function () {
+    var ims = $$('.illust'); if (!ims.length || reduced()) return;
+    var tick = false;
+    function upd() {
+      tick = false; var vh = innerHeight;
+      ims.forEach(function (f) {
+        var r = f.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return;
+        var c = (r.top + r.height / 2 - vh / 2) / vh; // -1〜1
+        f.style.setProperty('--py', (c * -24).toFixed(1) + 'px');
+      });
+    }
+    addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, {passive: true});
+    upd();
+  });
+
   /* ---------- 04 診断チャート ---------- */
   safe(function () {
     var box = $('#diag'); if (!box) return;
